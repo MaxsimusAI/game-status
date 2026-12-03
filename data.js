@@ -4,7 +4,7 @@
 window.DASHBOARD_DATA = {
   title: "Дашборд готовности проектов",
   subtitle: "Сверка выполнения по социальным сетям, партнёрке, платёжкам и серверам",
-  updatedAt: "20.11.2026",
+  updatedAt: "04.12.2026",
   startDate: "2026-10-25",
   startTitle: "Старт проекта с 25 октября",
   columns: [
@@ -189,8 +189,9 @@ window.DASHBOARD_DATA = {
               dateLabel: "19 ноября"
             },
             "bt-en": {
-              status: "todo",
-              note: "Жду"
+              status: "done",
+              date: "2026-12-01",
+              dateLabel: "1 декабря"
             },
             "ti-cis": {
               status: "todo",
