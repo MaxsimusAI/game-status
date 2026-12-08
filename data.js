@@ -197,8 +197,8 @@ window.DASHBOARD_DATA = {
           "title": "VK Play",
           "cells": {
             "bt-cis": {
-              "status": "wait",
-              "note": "Пути для браузерных игр не нашли",
+              "status": "todo",
+              "note": "Можно через GamePush",
               "history": [
                 [
                   "2026-12-08",
@@ -207,6 +207,10 @@ window.DASHBOARD_DATA = {
                 [
                   "2026-12-08",
                   "Изучили требования: это магазин ПК-игр, браузерный путь не найден"
+                ],
+                [
+                  "2026-12-09",
+                  "Уточнили: через GamePush VK Play принимает браузерные игры с покупками"
                 ]
               ]
             },
@@ -526,6 +530,10 @@ window.DASHBOARD_DATA = {
                 [
                   "2026-12-09",
                   "Уточнили: GamePush — не площадка, а сервис для выхода на много площадок сразу (Pikabu, Kongregate, Y8 и др.); оплата через него идёт в Overmobile"
+                ],
+                [
+                  "2026-12-09",
+                  "Разобрали площадки: стоит Pikabu, Билайн, VK Play, Kongregate; только реклама — Y8, GamePix, GameDistribution, Poki; не подходят — CoolMath, Playdia, SmartMarket, MSN"
                 ]
               ]
             },
@@ -544,6 +552,10 @@ window.DASHBOARD_DATA = {
                 [
                   "2026-12-09",
                   "Уточнили: GamePush — не площадка, а сервис для выхода на много площадок сразу (Pikabu, Kongregate, Y8 и др.); оплата через него идёт в Overmobile"
+                ],
+                [
+                  "2026-12-09",
+                  "Разобрали площадки: стоит Pikabu, Билайн, VK Play, Kongregate; только реклама — Y8, GamePix, GameDistribution, Poki; не подходят — CoolMath, Playdia, SmartMarket, MSN"
                 ]
               ]
             },
@@ -555,6 +567,72 @@ window.DASHBOARD_DATA = {
               "status": "todo",
               "note": "Не начато"
             }
+          }
+        },
+        {
+          "id": "soc-kongregate",
+          "title": "Kongregate",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "todo",
+              "note": "Можно через GamePush",
+              "history": [
+                [
+                  "2026-12-09",
+                  "Разобрали площадки GamePush: покупки есть, подходит нам"
+                ]
+              ]
+            },
+            "ti-cis": "na",
+            "ti-en": {
+              "status": "todo",
+              "note": "Не начато"
+            }
+          }
+        },
+        {
+          "id": "soc-beeline",
+          "title": "Билайн (игры)",
+          "cells": {
+            "bt-cis": {
+              "status": "todo",
+              "note": "Можно через GamePush",
+              "history": [
+                [
+                  "2026-12-09",
+                  "Разобрали площадки GamePush: покупки есть, подходит нам"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-pikabu",
+          "title": "Pikabu Games",
+          "cells": {
+            "bt-cis": {
+              "status": "todo",
+              "note": "Можно через GamePush",
+              "history": [
+                [
+                  "2026-12-09",
+                  "Разобрали площадки GamePush: покупки есть, подходит нам"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
           }
         }
       ]
@@ -906,6 +984,13 @@ window.DASHBOARD_DATA = {
       "items": [
         "Берёт ли R2Games чужие игры? Договор через вас?",
         "Как R2Games передаёт игроку вход в игру?"
+      ]
+    },
+    {
+      "title": "GamePush",
+      "items": [
+        "Вы работаете с GamePush сами (платежи к вам) или через их выкладку (они берут 30%)?",
+        "Можно ли через вас выйти на Pikabu Games, Билайн, VK Play, Kongregate?"
       ]
     },
     {
