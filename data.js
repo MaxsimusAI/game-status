@@ -249,8 +249,8 @@ window.DASHBOARD_DATA = {
           "title": "EXE.RU",
           "cells": {
             "bt-cis": {
-              "status": "progress",
-              "note": "Изучаем требования",
+              "status": "wait",
+              "note": "Код готов, ждём ключи и ответы Overmobile",
               "history": [
                 [
                   "2026-12-08",
@@ -263,6 +263,10 @@ window.DASHBOARD_DATA = {
                 [
                   "2026-12-08",
                   "Договоры и кабинеты ведёт Overmobile"
+                ],
+                [
+                  "2026-12-09",
+                  "Вход и покупки EXE.RU сделаны и проверены; ждём приложение, ключи и ответы Overmobile"
                 ]
               ]
             },
