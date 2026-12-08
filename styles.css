@@ -1127,3 +1127,14 @@ body {
     gap: 2px;
   }
 }
+
+/* 2026-12-09: questions to the partner */
+.qa-block { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 18px 18px; }
+.qa-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.qa-title { font-size: 18px; font-weight: 750; color: var(--text); }
+.qa-meta { font-size: 13.5px; color: var(--text-muted); white-space: nowrap; }
+.qa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.qa-card { border: 1px solid var(--border-cell); border-radius: var(--radius-ctl); padding: 10px 12px; background: var(--surface-group); }
+.qa-card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.qa-card ul { margin: 0; padding-left: 18px; }
+.qa-card li { font-size: 14px; line-height: 1.4; color: var(--text-secondary); margin: 3px 0; }

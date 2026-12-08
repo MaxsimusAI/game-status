@@ -493,6 +493,24 @@
     openModal("Вся история", "Что сделано и когда, новое сверху", historyListHtml(items));
   }
 
+  function renderQuestions() {
+    var el = document.getElementById("questions");
+    var list = data.questions || [];
+    if (!el || !list.length) return;
+    var n = 0;
+    for (var i = 0; i < list.length; i++) n += (list[i].items || []).length;
+    var html = '<div class="qa-head"><span class="qa-title">' + escapeHtml(data.questionsTitle || "Вопросы") + '</span><span class="qa-meta">' +
+      n + " " + (n % 10 === 1 && n % 100 !== 11 ? "вопрос" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "вопроса" : "вопросов") + " · от " + escapeHtml(formatDayYear(data.questionsAsked || data.updatedAt)) + '</span></div><div class="qa-grid">';
+    for (var j = 0; j < list.length; j++) {
+      var q = list[j];
+      html += '<div class="qa-card"><div class="qa-card-title">' + escapeHtml(q.title) + '</div><ul>';
+      for (var k = 0; k < (q.items || []).length; k++) html += "<li>" + escapeHtml(q.items[k]) + "</li>";
+      html += "</ul></div>";
+    }
+    el.innerHTML = html + "</div>";
+    el.hidden = false;
+  }
+
   var toastTimer = null;
   function showToast(msg) {
     var el = document.getElementById("toast");
@@ -632,5 +650,6 @@
   }
 
   renderPage();
+  renderQuestions();
   bindEvents();
 })();
