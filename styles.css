@@ -250,7 +250,7 @@ body {
 /* Compact Summary Strip */
 .summary-bar {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
+  grid-template-columns: 1.5fr repeat(4, 1fr);
   gap: 12px;
   margin-bottom: 14px;
 }
@@ -909,5 +909,221 @@ body {
   .launch-banner,
   .table-card {
     box-shadow: none;
+  }
+}
+
+/* 2026-12-08: statuses «Ждём» / «Не делаем» and the history window */
+:root,
+[data-theme="dark"] {
+  --wait-bg: rgba(56, 189, 248, 0.13);
+  --wait-border: rgba(56, 189, 248, 0.42);
+  --wait-text: #7dd3fc;
+  --wait-sub-text: #bae6fd;
+  --wait-divider: rgba(56, 189, 248, 0.28);
+  --wait-icon-bg: rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="light"] {
+  --wait-bg: #f0f9ff;
+  --wait-border: #7dd3fc;
+  --wait-text: #0369a1;
+  --wait-sub-text: #075985;
+  --wait-divider: rgba(3, 105, 161, 0.22);
+  --wait-icon-bg: #e0f2fe;
+}
+
+.summary-val.is-wait {
+  color: var(--wait-text);
+}
+
+.status-badge.is-wait {
+  border-color: var(--wait-border);
+  background: var(--wait-bg);
+  color: var(--wait-text);
+}
+
+.status-badge.is-wait .badge-sub-line {
+  border-top-color: var(--wait-divider);
+  color: var(--wait-sub-text);
+}
+
+.status-badge.is-wait .badge-check {
+  background: var(--wait-icon-bg);
+}
+
+.status-badge.is-off {
+  border-color: var(--na-border);
+  background: var(--na-bg);
+  color: var(--text-muted);
+}
+
+.status-badge.is-off .badge-sub-line {
+  border-top-color: var(--na-border);
+  color: var(--text-muted);
+}
+
+.status-badge.is-off .badge-check {
+  background: var(--na-bg);
+}
+
+.cell-btn {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-ctl);
+  max-width: 100%;
+}
+
+.cell-btn:hover .status-badge,
+.cell-btn:focus-visible .status-badge {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+.hist-mark {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hist-mark svg {
+  width: 12px;
+  height: 12px;
+}
+
+.task-btn {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted var(--text-muted);
+  text-underline-offset: 4px;
+}
+
+.task-btn:hover {
+  color: var(--accent);
+}
+
+.hist-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 6, 23, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.hist-modal[hidden] {
+  display: none;
+}
+
+.hist-dialog {
+  width: min(620px, 100%);
+  max-height: min(80vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.hist-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hist-title {
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.hist-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.hist-close {
+  flex-shrink: 0;
+  padding: 6px 11px;
+}
+
+.hist-body {
+  overflow-y: auto;
+  padding: 8px 18px 16px;
+}
+
+.hist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hist-list li {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-cell);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hist-list li:last-child {
+  border-bottom: none;
+}
+
+.hist-date {
+  color: var(--text-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.hist-text {
+  color: var(--text);
+}
+
+.hist-where {
+  color: var(--text-secondary);
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .summary-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .hist-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }

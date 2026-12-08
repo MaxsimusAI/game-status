@@ -1,236 +1,761 @@
-// Canonical status matrix for the public project readiness dashboard.
-// Cell values can be a status string ("done" | "progress" | "todo" | "na")
-// or an object: { status, date, dateLabel, note, tone }.
+// Status page of launching the games on platforms (https://maxsimusai.github.io/game-status/).
+// The object below is strict JSON: status.mjs reads and rewrites it. Do not add comments inside it.
+// Cell: "na" or { status, note, date, history: [[ "YYYY-MM-DD", "event" ], ...] }.
+// status: done | progress | wait | todo | off ("off" = decided not to do; not counted).
+// note: a few words shown under the status. date: the day it was done (only for done).
 window.DASHBOARD_DATA = {
-  title: "Дашборд готовности проектов",
-  subtitle: "Сверка выполнения по социальным сетям, партнёрке, платёжкам и серверам",
-  updatedAt: "04.12.2026",
-  startDate: "2026-10-25",
-  startTitle: "Старт проекта с 25 октября",
-  columns: [
+  "title": "Выход на площадки",
+  "subtitle": "Где сейчас каждая версия игры: площадки, партнёрка, платежи, серверы. Нажмите на ячейку — история с датами.",
+  "updatedAt": "2026-12-08",
+  "startDate": "2026-10-25",
+  "startTitle": "Старт проекта с 25 октября",
+  "columns": [
     {
-      id: "bt-cis",
-      title: "Битва Титанов СНГ",
-      cls: "col-bt-cis"
+      "id": "bt-cis",
+      "title": "Битва Титанов СНГ",
+      "cls": "col-bt-cis"
     },
     {
-      id: "bt-en",
-      title: "Битва Титанов зарубежная",
-      cls: "col-bt-en"
+      "id": "bt-en",
+      "title": "Битва Титанов зарубежная",
+      "cls": "col-bt-en"
     },
     {
-      id: "ti-cis",
-      title: "Titan Idols СНГ",
-      cls: "col-ti-cis"
+      "id": "ti-cis",
+      "title": "Titan Idols СНГ",
+      "cls": "col-ti-cis"
     },
     {
-      id: "ti-en",
-      title: "Titan Idols зарубежная",
-      cls: "col-ti-en"
+      "id": "ti-en",
+      "title": "Titan Idols зарубежная",
+      "cls": "col-ti-en"
     }
   ],
-  sections: [
+  "sections": [
     {
-      id: "socials",
-      number: "01",
-      title: "Социальные сети",
-      icon: "globe",
-      rows: [
+      "id": "socials",
+      "number": "01",
+      "title": "Игровые площадки и соцсети",
+      "icon": "globe",
+      "rows": [
         {
-          id: "soc-yandex",
-          title: "Яндекс",
-          cells: {
+          "id": "soc-yandex",
+          "title": "Яндекс Игры",
+          "cells": {
             "bt-cis": {
-              status: "todo",
-              note: "Жду"
+              "status": "progress",
+              "note": "3-й отказ, готовим новый архив",
+              "history": [
+                [
+                  "2026-10-29",
+                  "Черновик в кабинете Overmobile, архив собран"
+                ],
+                [
+                  "2026-11-03",
+                  "Отказ модерации № 1"
+                ],
+                [
+                  "2026-11-30",
+                  "Отказ модерации № 2"
+                ],
+                [
+                  "2026-12-01",
+                  "Загружен исправленный архив"
+                ],
+                [
+                  "2026-12-07",
+                  "Отказ № 3: модерация прислала замечания по старой сборке от 30.11"
+                ]
+              ]
             },
             "bt-en": "na",
             "ti-cis": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
             },
             "ti-en": "na"
           }
         },
         {
-          id: "soc-crazygames",
-          title: "Crazy Games",
-          cells: {
+          "id": "soc-vk",
+          "title": "ВКонтакте",
+          "cells": {
+            "bt-cis": {
+              "status": "wait",
+              "note": "Модерация с 23.10",
+              "history": [
+                [
+                  "2026-10-23",
+                  "Отправлено на модерацию"
+                ],
+                [
+                  "2026-11-11",
+                  "Игра в ВК через основной сайт; покупки через Overmobile ждут их ответа"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-ok",
+          "title": "Одноклассники",
+          "cells": {
+            "bt-cis": {
+              "status": "wait",
+              "note": "Модерация с 23.10",
+              "history": [
+                [
+                  "2026-10-23",
+                  "Отправлено на модерацию"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-moimir",
+          "title": "Мой Мир",
+          "cells": {
+            "bt-cis": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-fotostrana",
+          "title": "Фотострана",
+          "cells": {
+            "bt-cis": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-vkplay",
+          "title": "VK Play",
+          "cells": {
+            "bt-cis": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-spaces",
+          "title": "Spaces",
+          "cells": {
+            "bt-cis": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-exeru",
+          "title": "EXE.RU",
+          "cells": {
+            "bt-cis": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-telegram",
+          "title": "Telegram (каталоги игр)",
+          "cells": {
+            "bt-cis": {
+              "status": "wait",
+              "note": "Apps Center, PlayDeck: нет ответа",
+              "history": [
+                [
+                  "2026-10-21",
+                  "Заявки в Telegram Apps Center и PlayDeck"
+                ],
+                [
+                  "2026-10-23",
+                  "TON App отказал: игра не связана с TON"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-crazygames",
+          "title": "CrazyGames",
+          "cells": {
             "bt-cis": "na",
             "bt-en": {
-              status: "todo",
-              note: "Жду партнёрку Xsolla"
+              "status": "wait",
+              "note": "Сервер в Европе",
+              "history": [
+                [
+                  "2026-10-23",
+                  "Подана заявка (Basic Launch)"
+                ],
+                [
+                  "2026-10-24",
+                  "Повторная подача с исправлениями"
+                ],
+                [
+                  "2026-11-11",
+                  "Игра на CrazyGames в Basic Launch; Full Launch — после покупок и рекламы"
+                ],
+                [
+                  "2026-12-01",
+                  "Xsolla для зарубежной версии подключена"
+                ],
+                [
+                  "2026-12-03",
+                  "Покупки на CrazyGames включены только для тестеров"
+                ],
+                [
+                  "2026-12-08",
+                  "Архив собран из последнего выпуска; попросили у партнёра сервер в Европе"
+                ]
+              ]
             },
             "ti-cis": "na",
             "ti-en": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
             }
           }
         },
         {
-          id: "soc-vk",
-          title: "ВКонтакте",
-          cells: {
-            "bt-cis": {
-              status: "todo",
-              note: "Жду"
+          "id": "soc-playgama",
+          "title": "Playgama",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "off",
+              "note": "Решили не делать",
+              "history": [
+                [
+                  "2026-10-23",
+                  "Подана заявка"
+                ],
+                [
+                  "2026-12-08",
+                  "Решили не делать"
+                ]
+              ]
             },
-            "bt-en": "na",
-            "ti-cis": {
-              status: "todo",
-              note: "Жду"
-            },
+            "ti-cis": "na",
             "ti-en": "na"
           }
         },
         {
-          id: "soc-frvr",
-          title: "FRVR",
-          cells: {
+          "id": "soc-gamemonetize",
+          "title": "GameMonetize",
+          "cells": {
             "bt-cis": "na",
             "bt-en": {
-              status: "todo",
-              note: "Нет сервера и партнёрки"
+              "status": "todo",
+              "note": "Архив готов, не загружен",
+              "history": [
+                [
+                  "2026-10-26",
+                  "Архив собран, в кабинет не загружен"
+                ]
+              ]
+            },
+            "ti-cis": "na",
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-itch",
+          "title": "itch.io и Newgrounds",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "done",
+              "date": "2026-10-24",
+              "note": "Без покупок и рекламы",
+              "history": [
+                [
+                  "2026-10-24",
+                  "Опубликовано, без покупок и рекламы"
+                ]
+              ]
+            },
+            "ti-cis": "na",
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-gamejolt",
+          "title": "Game Jolt",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "todo",
+              "note": "Публикация не проверена",
+              "history": [
+                [
+                  "2026-10-24",
+                  "Игра допущена на сайт; публикацию не проверяли"
+                ]
+              ]
+            },
+            "ti-cis": "na",
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "soc-frvr",
+          "title": "FRVR",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "todo",
+              "note": "Не начато"
             },
             "ti-cis": "na",
             "ti-en": {
-              status: "todo",
-              note: "Нет сервера и партнёрки"
+              "status": "todo",
+              "note": "Не начато"
             }
           }
         },
         {
-          id: "soc-other",
-          title: "Другие соцсети",
-          cells: {
+          "id": "soc-mocospace",
+          "title": "MocoSpace",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "ti-cis": "na",
+            "ti-en": {
+              "status": "todo",
+              "note": "Не начато"
+            }
+          }
+        },
+        {
+          "id": "soc-r2games",
+          "title": "R2Games",
+          "cells": {
+            "bt-cis": "na",
+            "bt-en": {
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
+            },
+            "ti-cis": "na",
+            "ti-en": {
+              "status": "todo",
+              "note": "Не начато"
+            }
+          }
+        },
+        {
+          "id": "soc-gamepush",
+          "title": "GamePush",
+          "cells": {
             "bt-cis": {
-              status: "todo",
-              note: "Жду"
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
             },
             "bt-en": {
-              status: "todo",
-              note: "Жду"
+              "status": "progress",
+              "note": "Изучаем требования",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
             },
             "ti-cis": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
             },
             "ti-en": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
             }
           }
         }
       ]
     },
     {
-      id: "partner",
-      number: "02",
-      title: "Партнёрка",
-      icon: "handshake",
-      rows: [
+      "id": "stores",
+      "number": "02",
+      "title": "Магазины приложений",
+      "icon": "phone",
+      "rows": [
         {
-          id: "prt-project",
-          title: "Завести проект в партнёрке",
-          cells: {
+          "id": "app-rustore",
+          "title": "RuStore",
+          "cells": {
             "bt-cis": {
-              status: "done",
-              date: "2026-11-03",
-              dateLabel: "3 ноября"
-            },
-            "bt-en": {
-              status: "done",
-              date: "2026-11-19",
-              dateLabel: "19 ноября"
-            },
-            "ti-cis": {
-              status: "todo",
-              note: "Жду"
-            },
-            "ti-en": {
-              status: "todo",
-              note: "Жду"
-            }
-          }
-        }
-      ]
-    },
-    {
-      id: "payments",
-      number: "03",
-      title: "Платёжки",
-      icon: "card",
-      rows: [
-        {
-          id: "pay-yookassa",
-          title: "ЮKassa",
-          cells: {
-            "bt-cis": {
-              status: "done",
-              date: "2026-11-03",
-              dateLabel: "3 ноября"
+              "status": "progress",
+              "note": "Нужна нативная версия",
+              "history": [
+                [
+                  "2026-12-08",
+                  "Взяли в работу"
+                ]
+              ]
             },
             "bt-en": "na",
             "ti-cis": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
             },
             "ti-en": "na"
           }
         },
         {
-          id: "pay-xsolla",
-          title: "Xsolla",
-          cells: {
+          "id": "app-googleplay",
+          "title": "Google Play",
+          "cells": {
             "bt-cis": {
-              status: "done",
-              date: "2026-11-19",
-              dateLabel: "19 ноября"
+              "status": "todo",
+              "note": "Нативная версия делается отдельно"
             },
             "bt-en": {
-              status: "done",
-              date: "2026-12-01",
-              dateLabel: "1 декабря"
+              "status": "todo",
+              "note": "Нативная версия делается отдельно"
             },
             "ti-cis": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
             },
             "ti-en": {
-              status: "todo",
-              note: "Жду"
+              "status": "todo",
+              "note": "Не начато"
+            }
+          }
+        },
+        {
+          "id": "app-appstore",
+          "title": "App Store",
+          "cells": {
+            "bt-cis": {
+              "status": "todo",
+              "note": "После нативной версии"
+            },
+            "bt-en": {
+              "status": "todo",
+              "note": "После нативной версии"
+            },
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": {
+              "status": "todo",
+              "note": "Не начато"
+            }
+          }
+        },
+        {
+          "id": "app-huawei",
+          "title": "Huawei AppGallery",
+          "cells": {
+            "bt-cis": {
+              "status": "todo",
+              "note": "После нативной версии"
+            },
+            "bt-en": {
+              "status": "todo",
+              "note": "После нативной версии"
+            },
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": {
+              "status": "todo",
+              "note": "Не начато"
+            }
+          }
+        },
+        {
+          "id": "app-xiaomi",
+          "title": "Xiaomi GetApps",
+          "cells": {
+            "bt-cis": {
+              "status": "todo",
+              "note": "После нативной версии"
+            },
+            "bt-en": {
+              "status": "todo",
+              "note": "После нативной версии"
+            },
+            "ti-cis": {
+              "status": "todo",
+              "note": "Не начато"
+            },
+            "ti-en": {
+              "status": "todo",
+              "note": "Не начато"
             }
           }
         }
       ]
     },
     {
-      id: "servers",
-      number: "04",
-      title: "Сервер",
-      icon: "server",
-      rows: [
+      "id": "partner",
+      "number": "03",
+      "title": "Партнёрка",
+      "icon": "handshake",
+      "rows": [
         {
-          id: "srv-world",
-          title: "Игровой сервер",
-          cells: {
+          "id": "prt-project",
+          "title": "Завести проект в партнёрке",
+          "cells": {
             "bt-cis": {
-              status: "done",
-              date: "2026-10-27",
-              dateLabel: "27 октября"
+              "status": "done",
+              "date": "2026-11-03",
+              "history": [
+                [
+                  "2026-11-03",
+                  "Проект заведён"
+                ]
+              ]
             },
             "bt-en": {
-              status: "todo",
-              note: "Ещё сам не написал Вите"
+              "status": "done",
+              "date": "2026-11-19",
+              "history": [
+                [
+                  "2026-11-19",
+                  "Проект заведён"
+                ]
+              ]
             },
             "ti-cis": {
-              status: "todo",
-              note: "Ещё сам не написал Вите"
+              "status": "todo",
+              "note": "Жду"
             },
             "ti-en": {
-              status: "todo",
-              note: "Ещё сам не написал Вите"
+              "status": "todo",
+              "note": "Жду"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "number": "04",
+      "title": "Платёжки",
+      "icon": "card",
+      "rows": [
+        {
+          "id": "pay-yookassa",
+          "title": "ЮKassa",
+          "cells": {
+            "bt-cis": {
+              "status": "done",
+              "date": "2026-11-03",
+              "history": [
+                [
+                  "2026-11-03",
+                  "Подключена"
+                ]
+              ]
+            },
+            "bt-en": "na",
+            "ti-cis": {
+              "status": "todo",
+              "note": "Жду"
+            },
+            "ti-en": "na"
+          }
+        },
+        {
+          "id": "pay-xsolla",
+          "title": "Xsolla",
+          "cells": {
+            "bt-cis": {
+              "status": "done",
+              "date": "2026-11-19",
+              "history": [
+                [
+                  "2026-11-19",
+                  "Подключена"
+                ]
+              ]
+            },
+            "bt-en": {
+              "status": "done",
+              "date": "2026-12-01",
+              "history": [
+                [
+                  "2026-12-01",
+                  "Подключена"
+                ],
+                [
+                  "2026-12-03",
+                  "Первая настоящая покупка на сайте прошла"
+                ],
+                [
+                  "2026-12-04",
+                  "Покупки на сайте eu.godwar.mobi открыты всем"
+                ]
+              ]
+            },
+            "ti-cis": {
+              "status": "todo",
+              "note": "Жду"
+            },
+            "ti-en": {
+              "status": "todo",
+              "note": "Жду"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "servers",
+      "number": "05",
+      "title": "Сервер",
+      "icon": "server",
+      "rows": [
+        {
+          "id": "srv-world",
+          "title": "Игровой сервер",
+          "cells": {
+            "bt-cis": {
+              "status": "done",
+              "date": "2026-10-27",
+              "history": [
+                [
+                  "2026-10-27",
+                  "Сервер готов"
+                ],
+                [
+                  "2026-10-29",
+                  "Переехали на сервер Overmobile"
+                ]
+              ]
+            },
+            "bt-en": {
+              "status": "wait",
+              "note": "Сервер в Европе",
+              "history": [
+                [
+                  "2026-10-29",
+                  "Мир EU пока на сервере Overmobile в Санкт-Петербурге"
+                ],
+                [
+                  "2026-12-08",
+                  "Попросили у партнёра сервер в Европе"
+                ]
+              ]
+            },
+            "ti-cis": {
+              "status": "todo",
+              "note": "Ещё сам не написал Вите"
+            },
+            "ti-en": {
+              "status": "todo",
+              "note": "Ещё сам не написал Вите"
             }
           }
         }

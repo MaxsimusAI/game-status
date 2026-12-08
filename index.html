@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Дашборд готовности проектов — Битва Титанов &amp; Titan Idols</title>
-  <meta name="description" content="Публичная таблица сверки по проектам Битва Титанов и Titan Idols: социальные сети, партнёрка, платёжки и серверы.">
+  <title>Выход на площадки — Битва Титанов &amp; Titan Idols</title>
+  <meta name="description" content="Где сейчас Битва Титанов и Titan Idols на каждой площадке: заявки, модерация, партнёрка, платежи, серверы.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Дашборд готовности проектов — Битва Титанов &amp; Titan Idols">
+  <meta property="og:title" content="Выход на площадки — Битва Титанов &amp; Titan Idols">
   <meta property="og:description" content="Таблица сверки по 4 версиям проектов: Битва Титанов СНГ, Битва Титанов зарубежная, Titan Idols СНГ, Titan Idols зарубежная.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='%233b82f6' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261120m1">
+  <link rel="stylesheet" href="styles.css?v=20261208a">
 </head>
 <body>
   <div class="container">
@@ -22,8 +22,8 @@
           </div>
           <span class="updated-label" id="header-updated">Обновлено: 20.11.2026</span>
         </div>
-        <h1 class="page-title" id="page-title">Дашборд готовности проектов</h1>
-        <p class="page-subtitle" id="page-subtitle">Сверка выполнения по социальным сетям, партнёрке, платёжкам и серверам</p>
+        <h1 class="page-title" id="page-title">Выход на площадки</h1>
+        <p class="page-subtitle" id="page-subtitle"></p>
       </div>
 
       <div class="header-actions">
@@ -39,6 +39,13 @@
             <path d="M4 13V5a2 2 0 012-2h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
           <span>Скопировать сводку</span>
+        </button>
+        <button type="button" class="btn" id="btn-history">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M10 6.2V10l2.6 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>Вся история</span>
         </button>
         <button type="button" class="btn" id="btn-theme">
           <span id="theme-label">Светлая тема</span>
@@ -66,6 +73,10 @@
         <span class="summary-val is-prog" id="kpi-progress">0</span>
       </div>
       <div class="summary-item">
+        <span class="summary-label">Ждём</span>
+        <span class="summary-val is-wait" id="kpi-wait">0</span>
+      </div>
+      <div class="summary-item">
         <span class="summary-label">Не сделано</span>
         <span class="summary-val is-todo" id="kpi-todo">21</span>
       </div>
@@ -81,13 +92,26 @@
     <main id="table-container"></main>
 
     <footer class="footer">
-      Публичная таблица сверки готовности · Прочерк «—» означает, что пункт не относится к данной региональной версии
+      Прочерк «—» — пункт не относится к этой версии · «Не делаем» — решили не выходить, в подсчёт не входит · Ячейки с часами открывают историю
     </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261120m1"></script>
-  <script src="app.js?v=20261120m1"></script>
+  <div class="hist-modal" id="hist-modal" hidden>
+    <div class="hist-dialog" role="dialog" aria-modal="true" aria-labelledby="hist-title">
+      <div class="hist-head">
+        <div>
+          <div class="hist-title" id="hist-title"></div>
+          <div class="hist-sub" id="hist-sub"></div>
+        </div>
+        <button type="button" class="btn hist-close" id="hist-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="hist-body" id="hist-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js?v=20261208a"></script>
+  <script src="app.js?v=20261208a"></script>
 </body>
 </html>

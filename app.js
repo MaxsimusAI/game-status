@@ -17,6 +17,18 @@
       icon:
         '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5" fill="currentColor"/></svg>'
     },
+    wait: {
+      label: "Ждём",
+      cls: "is-wait",
+      icon:
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.2V8l1.9 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+    },
+    off: {
+      label: "Не делаем",
+      cls: "is-off",
+      icon:
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    },
     done: {
       label: "Сделано",
       cls: "is-done",
@@ -32,6 +44,8 @@
       '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 11l2.5 2.5a2.1 2.1 0 003 0l3.8-3.8a2 2 0 000-2.8l-1.7-1.7a2 2 0 00-2.8 0L10 7 8.2 5.2a2 2 0 00-2.8 0L3.7 6.9a2 2 0 000 2.8L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     card:
       '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h15M6 12.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    phone:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.8 14.6h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     server:
       '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3.5" width="14" height="5.2" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11.3" width="14" height="5.2" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="5.4" y="5.3" width="1.8" height="1.8" fill="currentColor"/><rect x="5.4" y="13.1" width="1.8" height="1.8" fill="currentColor"/></svg>'
   };
@@ -47,6 +61,7 @@
   function normalizeCell(val) {
     if (!val) {
       return {
+        history: [],
         status: "na",
         date: null,
         dateLabel: null,
@@ -56,6 +71,7 @@
     }
     if (typeof val === "string") {
       return {
+        history: [],
         status: val,
         date: null,
         dateLabel: null,
@@ -66,10 +82,23 @@
     return {
       status: val.status || "todo",
       date: val.date || null,
-      dateLabel: val.dateLabel || null,
+      dateLabel: val.dateLabel || (val.date ? formatDay(val.date) : null),
       note: val.note || null,
-      tone: val.tone || null
+      tone: val.tone || null,
+      history: Array.isArray(val.history) ? val.history : []
     };
+  }
+
+  var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  function formatDay(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return String(iso || "");
+    return parseInt(p[2], 10) + " " + MONTHS[parseInt(p[1], 10) - 1];
+  }
+  function formatDayYear(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return String(iso || "");
+    return formatDay(iso) + " " + p[0];
   }
 
   function parseIsoDateUtc(iso) {
@@ -110,9 +139,10 @@
     if (!cellObj) return "";
     if (cellObj.dateLabel) {
       var diff = cellObj.date ? daysFromStart(cellObj.date) : null;
-      return diff === null
+      var dl = diff === null
         ? cellObj.dateLabel
         : cellObj.dateLabel + " (" + pluralDays(diff) + ")";
+      return cellObj.note ? dl + " · " + cellObj.note : dl;
     }
     if (cellObj.note) {
       return cellObj.note;
@@ -124,11 +154,12 @@
     var total = 0;
     var done = 0;
     var progress = 0;
+    var wait = 0;
     var todo = 0;
     var byCol = {};
 
     for (var c = 0; c < data.columns.length; c++) {
-      byCol[data.columns[c].id] = { total: 0, done: 0, progress: 0, todo: 0 };
+      byCol[data.columns[c].id] = { total: 0, done: 0, progress: 0, wait: 0, todo: 0 };
     }
 
     for (var i = 0; i < data.sections.length; i++) {
@@ -138,7 +169,7 @@
         for (var k = 0; k < data.columns.length; k++) {
           var colId = data.columns[k].id;
           var st = normalizeCell(cells[colId]).status;
-          if (st === "na") continue;
+          if (st === "na" || st === "off") continue;
           total++;
           byCol[colId].total++;
           if (st === "done") {
@@ -147,6 +178,9 @@
           } else if (st === "progress") {
             progress++;
             byCol[colId].progress++;
+          } else if (st === "wait") {
+            wait++;
+            byCol[colId].wait++;
           } else {
             todo++;
             byCol[colId].todo++;
@@ -159,13 +193,26 @@
       total: total,
       done: done,
       progress: progress,
+      wait: wait,
       todo: todo,
       byCol: byCol
     };
   }
 
-  function renderCell(rawCell) {
+  function renderCell(rawCell, rowId, colId) {
     var cell = normalizeCell(rawCell);
+    var inner = renderBadge(cell);
+    if (!cell.history.length) return inner;
+    return (
+      '<button type="button" class="cell-btn" data-row="' + escapeHtml(rowId) + '" data-col="' + escapeHtml(colId) +
+      '" title="История">' + inner + '<span class="hist-mark" aria-hidden="true">' + HIST_ICON + "</span></button>"
+    );
+  }
+
+  var HIST_ICON =
+    '<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.2l2.1 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+  function renderBadge(cell) {
     if (!cell.status || cell.status === "na") {
       return '<span class="na-dash" aria-label="Не применяется">—</span>';
     }
@@ -213,7 +260,7 @@
     document.getElementById("page-title").textContent = data.title;
     document.getElementById("page-subtitle").textContent = data.subtitle;
     document.getElementById("header-updated").textContent =
-      "Обновлено: " + data.updatedAt;
+      "Обновлено: " + (/^\d{4}-\d{2}-\d{2}$/.test(data.updatedAt) ? formatDayYear(data.updatedAt) : data.updatedAt);
 
     var launchTitleEl = document.getElementById("launch-title");
     var launchElapsedEl = document.getElementById("launch-elapsed");
@@ -234,6 +281,7 @@
     document.getElementById("progress-fill").style.width = pct + "%";
     document.getElementById("kpi-done").textContent = String(stats.done);
     document.getElementById("kpi-progress").textContent = String(stats.progress);
+    document.getElementById("kpi-wait").textContent = String(stats.wait);
     document.getElementById("kpi-todo").textContent = String(stats.todo);
 
     var colCount = data.columns.length + 1;
@@ -284,7 +332,7 @@
         var rc = sec.rows[r].cells || {};
         for (var m = 0; m < data.columns.length; m++) {
           var st = normalizeCell(rc[data.columns[m].id]).status;
-          if (st !== "na") {
+          if (st !== "na" && st !== "off") {
             secTotal++;
             if (st === "done") secDone++;
           }
@@ -325,16 +373,16 @@
           var pid = data.columns[p].id;
           cellsHtml +=
             '<td class="td-cell">' +
-            renderCell((row.cells || {})[pid]) +
+            renderCell((row.cells || {})[pid], row.id, pid) +
             "</td>";
         }
 
         tbodyHtml +=
           '<tr class="data-row">' +
           '<td class="td-task">' +
-          '<div class="task-title">' +
-          escapeHtml(row.title) +
-          "</div>" +
+          (rowHasHistory(row)
+            ? '<button type="button" class="task-title task-btn" data-row="' + escapeHtml(row.id) + '">' + escapeHtml(row.title) + "</button>"
+            : '<div class="task-title">' + escapeHtml(row.title) + "</div>") +
           "</td>" +
           cellsHtml +
           "</tr>";
@@ -357,6 +405,92 @@
       "</table>" +
       "</div>" +
       "</div>";
+  }
+
+  function findRow(rowId) {
+    for (var i = 0; i < data.sections.length; i++) {
+      var rows = data.sections[i].rows;
+      for (var j = 0; j < rows.length; j++) if (rows[j].id === rowId) return rows[j];
+    }
+    return null;
+  }
+
+  function rowHasHistory(row) {
+    for (var k = 0; k < data.columns.length; k++) {
+      if (normalizeCell((row.cells || {})[data.columns[k].id]).history.length) return true;
+    }
+    return false;
+  }
+
+  function historyListHtml(items) {
+    var sorted = items.slice().sort(function (a, b) {
+      return a.d < b.d ? 1 : a.d > b.d ? -1 : b.i - a.i;
+    });
+    var html = '<ol class="hist-list">';
+    for (var i = 0; i < sorted.length; i++) {
+      var it = sorted[i];
+      html +=
+        '<li><span class="hist-date">' + escapeHtml(formatDayYear(it.d)) + "</span>" +
+        '<span class="hist-text">' + (it.where ? '<span class="hist-where">' + escapeHtml(it.where) + "</span>" : "") +
+        escapeHtml(it.t) + "</span></li>";
+    }
+    return html + "</ol>";
+  }
+
+  function collect(row, colFilter, withWhere) {
+    var out = [];
+    var n = 0;
+    for (var k = 0; k < data.columns.length; k++) {
+      var col = data.columns[k];
+      if (colFilter && col.id !== colFilter) continue;
+      var h = normalizeCell((row.cells || {})[col.id]).history;
+      for (var m = 0; m < h.length; m++) {
+        out.push({ d: h[m][0], t: h[m][1], i: n++, where: withWhere ? withWhere(row, col) : "" });
+      }
+    }
+    return out;
+  }
+
+  function openModal(title, sub, bodyHtml) {
+    var m = document.getElementById("hist-modal");
+    document.getElementById("hist-title").textContent = title;
+    document.getElementById("hist-sub").textContent = sub || "";
+    document.getElementById("hist-body").innerHTML = bodyHtml;
+    m.hidden = false;
+    document.getElementById("hist-close").focus();
+  }
+
+  function closeModal() {
+    document.getElementById("hist-modal").hidden = true;
+  }
+
+  function showCellHistory(rowId, colId) {
+    var row = findRow(rowId);
+    if (!row) return;
+    var col = null;
+    for (var k = 0; k < data.columns.length; k++) if (data.columns[k].id === colId) col = data.columns[k];
+    var cell = normalizeCell((row.cells || {})[colId]);
+    var meta = STATUS_META[cell.status];
+    var sub = (col ? col.title : "") + (meta ? " · сейчас: " + meta.label + (formatCellSubLine(cell) ? " — " + formatCellSubLine(cell) : "") : "");
+    openModal(row.title, sub, historyListHtml(collect(row, colId)));
+  }
+
+  function showRowHistory(rowId) {
+    var row = findRow(rowId);
+    if (!row) return;
+    openModal(row.title, "Все версии игры", historyListHtml(collect(row, null, function (r, c) { return c.title + ": "; })));
+  }
+
+  function showAllHistory() {
+    var items = [];
+    for (var i = 0; i < data.sections.length; i++) {
+      var rows = data.sections[i].rows;
+      for (var j = 0; j < rows.length; j++) {
+        items = items.concat(collect(rows[j], null, function (r, c) { return r.title + " · " + c.title + ": "; }));
+      }
+    }
+    for (var q = 0; q < items.length; q++) items[q].i = q;
+    openModal("Вся история", "Что сделано и когда, новое сверху", historyListHtml(items));
   }
 
   var toastTimer = null;
@@ -399,7 +533,11 @@
               ? "✅"
               : cell.status === "progress"
                 ? "🔄"
-                : "⬜";
+                : cell.status === "wait"
+                  ? "⏳"
+                  : cell.status === "off"
+                    ? "➖"
+                    : "⬜";
           var lbl = (STATUS_META[cell.status] || STATUS_META.todo).label;
           var sub = formatCellSubLine(cell);
           lines.push(
@@ -464,6 +602,24 @@
       .addEventListener("click", function () {
         copyText(buildSummaryText(), "Сводка скопирована для чата");
       });
+
+    document.getElementById("table-container").addEventListener("click", function (e) {
+      var cellBtn = e.target.closest(".cell-btn");
+      if (cellBtn) {
+        showCellHistory(cellBtn.getAttribute("data-row"), cellBtn.getAttribute("data-col"));
+        return;
+      }
+      var taskBtn = e.target.closest(".task-btn");
+      if (taskBtn) showRowHistory(taskBtn.getAttribute("data-row"));
+    });
+    document.getElementById("btn-history").addEventListener("click", showAllHistory);
+    document.getElementById("hist-close").addEventListener("click", closeModal);
+    document.getElementById("hist-modal").addEventListener("click", function (e) {
+      if (e.target.id === "hist-modal") closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeModal();
+    });
 
     var themeBtn = document.getElementById("btn-theme");
     themeBtn.addEventListener("click", function () {
