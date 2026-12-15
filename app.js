@@ -4,6 +4,9 @@
   var data = window.DASHBOARD_DATA;
   if (!data) return;
 
+  // The page is also shown as a pinned claude.ai artifact (2026-12-16): links always point to the public site.
+  var PUBLIC_URL = "https://maxsimusai.github.io/game-status/";
+
   var STATUS_META = {
     todo: {
       label: "Не сделано",
@@ -575,7 +578,7 @@
       }
       lines.push("");
     }
-    lines.push("Ссылка: " + window.location.href);
+    lines.push("Ссылка: " + PUBLIC_URL);
     return lines.join("\n");
   }
 
@@ -614,7 +617,7 @@
     document
       .getElementById("btn-copy-link")
       .addEventListener("click", function () {
-        copyText(window.location.href, "Ссылка скопирована");
+        copyText(PUBLIC_URL, "Ссылка скопирована");
       });
 
     document
