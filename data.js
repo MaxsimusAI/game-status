@@ -822,7 +822,7 @@ window.DASHBOARD_DATA = {
             },
             "ti-en": {
               "status": "progress",
-              "note": "Нужно: проект в партнёрке (иконка и платёжный адрес https://godrpg.com/api/om/pay готовы)",
+              "note": "Нужно: проект в партнёрке, номер игры и ключ (иконка и платёжный адрес готовы)",
               "history": [
                 [
                   "2026-12-16",
@@ -900,7 +900,7 @@ window.DASHBOARD_DATA = {
             },
             "ti-en": {
               "status": "todo",
-              "note": "Нужно: подключить"
+              "note": "Нужно: проект в партнёрке, затем подключить"
             }
           }
         }
@@ -966,7 +966,7 @@ window.DASHBOARD_DATA = {
             },
             "ti-cis": {
               "status": "todo",
-              "note": "Нужно: сервер (домен ru.godrpg.com куплен)",
+              "note": "Нужно: сервер для ru.godrpg.com",
               "history": [
                 [
                   "2026-12-15",
@@ -980,7 +980,7 @@ window.DASHBOARD_DATA = {
             },
             "ti-en": {
               "status": "progress",
-              "note": "Нужно: номер проекта и ключ партнёрки, ключи входа (Google, Telegram); www.godrpg.com направить на 144.76.47.207",
+              "note": "Нужно: номер проекта и ключ партнёрки, ключи входа (Google, Telegram), www.godrpg.com направить на наш сервер, копии базы вне сервера",
               "history": [
                 [
                   "2026-12-16",
@@ -1071,6 +1071,7 @@ window.DASHBOARD_DATA = {
   "questionsTitle": "Вопросы к Overmobile",
   "questionsAsked": "2026-12-09",
   "questions": [
+    {"title":"Titan Idols (godrpg.com)","items":["Завести проект Titan Idols (зарубежный), прислать номер игры и ключ. Платёжный адрес: https://godrpg.com/api/om/pay","www.godrpg.com: снять переадресацию, направить на сервер godrpg.com","Сервер для СНГ-версии (ru.godrpg.com) — когда будет?","Xsolla для Titan Idols — подключаете вы, как для Битвы титанов?","Вход через Google и Telegram: ключи для godrpg.com заводите вы или мы?","Есть ли место для копий базы вне сервера?"]},
     {
       "title": "Мой Мир",
       "items": [
