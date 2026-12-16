@@ -980,7 +980,7 @@ window.DASHBOARD_DATA = {
             },
             "ti-en": {
               "status": "progress",
-              "note": "Нужно: номер проекта и ключ партнёрки, ключи входа (Google, Telegram), www.godrpg.com направить на наш сервер, копии базы вне сервера",
+              "note": "Нужно: номер проекта и ключ партнёрки, ключ входа Telegram, включить вход и оплату, www.godrpg.com направить на наш сервер (запись CNAME у www ещё на Gandi), копии базы вне сервера",
               "history": [
                 [
                   "2026-12-16",
@@ -989,6 +989,10 @@ window.DASHBOARD_DATA = {
                 [
                   "2026-12-16",
                   "Игра поставлена на сервер: https://godrpg.com открывается, вход гостем, бой и сохранение проверены; оплата и вход через сервисы пока выключены"
+                ],
+                [
+                  "2026-12-16",
+                  "Получен ключ входа через Google, записан на сервер"
                 ]
               ]
             }
@@ -1071,7 +1075,17 @@ window.DASHBOARD_DATA = {
   "questionsTitle": "Вопросы к Overmobile",
   "questionsAsked": "2026-12-09",
   "questions": [
-    {"title":"Titan Idols (godrpg.com)","items":["Завести проект Titan Idols (зарубежный), прислать номер игры и ключ. Платёжный адрес: https://godrpg.com/api/om/pay","www.godrpg.com: снять переадресацию, направить на сервер godrpg.com","Сервер для СНГ-версии (ru.godrpg.com) — когда будет?","Xsolla для Titan Idols — подключаете вы, как для Битвы титанов?","Вход через Google и Telegram: ключи для godrpg.com заводите вы или мы?","Есть ли место для копий базы вне сервера?"]},
+    {
+      "title": "Titan Idols (godrpg.com)",
+      "items": [
+        "Завести проект Titan Idols (зарубежный), прислать номер игры и ключ. Платёжный адрес: https://godrpg.com/api/om/pay",
+        "www.godrpg.com: удалить CNAME на webredir.vip.gandi.net, поставить A-запись на сервер godrpg.com",
+        "Сервер для СНГ-версии (ru.godrpg.com) — когда будет?",
+        "Xsolla для Titan Idols — подключаете вы, как для Битвы титанов?",
+        "Вход через Telegram: бот для godrpg.com заводите вы или мы?",
+        "Есть ли место для копий базы вне сервера?"
+      ]
+    },
     {
       "title": "Мой Мир",
       "items": [
