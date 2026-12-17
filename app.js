@@ -4,6 +4,9 @@
   var data = window.DASHBOARD_DATA;
   if (!data) return;
 
+  // The page is also shown as a pinned claude.ai artifact (2026-12-16): links always point to the public site.
+  var PUBLIC_URL = "https://maxsimusai.github.io/game-status/";
+
   var STATUS_META = {
     todo: {
       label: "Не сделано",
@@ -46,6 +49,8 @@
       '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h15M6 12.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     phone:
       '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.8 14.6h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    megaphone:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8.2v3.6a1 1 0 001 1h1.8l6.2 3.2V4L6.3 7.2H4.5a1 1 0 00-1 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 7.5a3.5 3.5 0 010 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 13l1 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     server:
       '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3.5" width="14" height="5.2" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11.3" width="14" height="5.2" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="5.4" y="5.3" width="1.8" height="1.8" fill="currentColor"/><rect x="5.4" y="13.1" width="1.8" height="1.8" fill="currentColor"/></svg>'
   };
@@ -573,7 +578,7 @@
       }
       lines.push("");
     }
-    lines.push("Ссылка: " + window.location.href);
+    lines.push("Ссылка: " + PUBLIC_URL);
     return lines.join("\n");
   }
 
@@ -612,7 +617,7 @@
     document
       .getElementById("btn-copy-link")
       .addEventListener("click", function () {
-        copyText(window.location.href, "Ссылка скопирована");
+        copyText(PUBLIC_URL, "Ссылка скопирована");
       });
 
     document
