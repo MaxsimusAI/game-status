@@ -1138,3 +1138,6 @@ body {
 .qa-card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
 .qa-card ul { margin: 0; padding-left: 18px; }
 .qa-card li { font-size: 14px; line-height: 1.4; color: var(--text-secondary); margin: 3px 0; }
+
+/* long addresses in the questions stay inside their card */
+.qa-grid li { overflow-wrap: anywhere; }
