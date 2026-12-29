@@ -6,7 +6,7 @@
 window.DASHBOARD_DATA = {
   "title": "Выход на площадки",
   "subtitle": "Где сейчас каждая версия игры: площадки, партнёрка, платежи, серверы. Нажмите на ячейку — история с датами.",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "startDate": "2026-10-25",
   "startTitle": "Старт проекта с 25 октября",
   "columns": [
@@ -647,7 +647,7 @@ window.DASHBOARD_DATA = {
             "bt-cis": "na",
             "bt-en": {
               "status": "progress",
-              "note": "Игра одобрена и есть в каталоге MocoSpace, вход игрокам открыт, ключ в ППС прописан. Нужно: ответ партнёра, затем одна проверочная покупка за Moco Gold",
+              "note": "Игра одобрена и есть в каталоге MocoSpace, вход игрокам открыт, ключ в ППС прописан. Нужно: одна проверочная покупка за Moco Gold, затем открыть покупки",
               "history": [
                 [
                   "2026-12-09",
@@ -1232,7 +1232,7 @@ window.DASHBOARD_DATA = {
     }
   ],
   "questionsTitle": "Вопросы к Overmobile",
-  "questionsAsked": "2026-12-26",
+  "questionsAsked": "2026-12-30",
   "questions": [
     {
       "title": "Битва титанов · сервер godwar.mobi",
@@ -1269,12 +1269,6 @@ window.DASHBOARD_DATA = {
       "title": "Битва титанов · VK Play",
       "items": [
         "Включить VK Play в ППС для игры 46 и внести ключ"
-      ]
-    },
-    {
-      "title": "Битва титанов · MocoSpace",
-      "items": [
-        "Внести секрет Moco Gold в ППС (игра 98)"
       ]
     },
     {
